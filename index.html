@@ -52,7 +52,7 @@
     }
     </script>
 
-    <!-- Consent Mode v2: region-scoped defaults (must come BEFORE gtag.js) -->
+    <!-- Consent Mode v2: region-scoped defaults (MUST come BEFORE Google tag) -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){ dataLayer.push(arguments); }
@@ -62,6 +62,7 @@
             try { stored = localStorage.getItem('cookie-consent'); } catch (e) {}
 
             if (stored === 'granted' || stored === 'denied') {
+                // User previously made a choice: apply globally
                 gtag('consent', 'default', {
                     ad_storage: stored,
                     ad_user_data: stored,
@@ -69,7 +70,7 @@
                     analytics_storage: stored
                 });
             } else {
-                // EEA / UK / Switzerland -> denied (banner will appear)
+                // EEA / UK / Switzerland -> denied by default (banner will appear)
                 gtag('consent', 'default', {
                     ad_storage: 'denied',
                     ad_user_data: 'denied',
@@ -82,7 +83,7 @@
                     ]
                 });
 
-                // Rest of world -> granted silently
+                // Rest of world (KSA, Mali, etc.) -> granted silently
                 gtag('consent', 'default', {
                     ad_storage: 'granted',
                     ad_user_data: 'granted',
@@ -93,11 +94,12 @@
         })();
     </script>
 
-    <!-- Google Analytics (GA4) direct -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1J0VH29FQP"></script>
+    <!-- Google tag (G-1J0VH29FQP) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=G-1J0VH29FQP"></script>
     <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-1J0VH29FQP');
     </script>
 
     <style>
@@ -541,7 +543,7 @@
 </head>
 <body>
 
-<!-- Cookie Consent Banner (shown only to EEA/UK/CH visitors who haven't chosen) -->
+<!-- Cookie Consent Banner (shown ONLY to EEA/UK/CH visitors who haven't chosen) -->
 <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
     <div class="cookie-banner-content">
         <p>This website uses Google Analytics to understand how visitors use the site. You can accept or reject analytics cookies. Rejecting will not affect your experience.</p>
@@ -804,6 +806,7 @@
         var stored = null;
         try { stored = localStorage.getItem('cookie-consent'); } catch (e) {}
 
+        // User already made a choice -> never show banner again
         if (stored === 'granted' || stored === 'denied') return;
 
         var banner = document.getElementById('cookie-banner');
@@ -823,17 +826,19 @@
         }
 
         var retries = 0;
-        var maxRetries = 20;
+        var maxRetries = 20; // 20 * 200ms = 4 seconds
 
         function checkAndMaybeShow() {
             retries++;
             var state = getConsentState();
 
             if (state === 0 || state === 'denied') {
+                // Region default was denied -> EEA/UK/CH visitor -> show banner
                 banner.classList.add('visible');
                 return;
             }
             if (state === 1 || state === 'granted') {
+                // Region default was granted -> outside EEA/UK/CH -> stay silent
                 return;
             }
             if (retries < maxRetries) {
