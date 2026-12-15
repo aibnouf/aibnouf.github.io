@@ -20,10 +20,10 @@
     <meta property="og:title" content="Dr. AbdulRhman Ibnouf - Senior Specialist, Anaesthesiology">
     <meta property="og:description" content="Senior Specialist in Anaesthesiology at Dr. Suliman AlHabib Medical Group, Riyadh, KSA.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ibnouf.me">
+    <meta property="og:url" content="https://www.ibnouf.me">
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://ibnouf.me/">
+    <link rel="canonical" href="https://www.ibnouf.me/">
 
     <!-- Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -45,14 +45,14 @@
                 "addressCountry": "SA"
             }
         },
-        "url": "https://ibnouf.me",
+        "url": "https://www.ibnouf.me",
         "sameAs": [
             "https://www.linkedin.com/in/abdulrhman-ibnouf"
         ]
     }
     </script>
 
-    <!-- Consent Mode v2: region-scoped defaults (must come BEFORE Google Tag Manager) -->
+    <!-- Consent Mode v2: region-scoped defaults (must come BEFORE gtag.js) -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){ dataLayer.push(arguments); }
@@ -62,7 +62,6 @@
             try { stored = localStorage.getItem('cookie-consent'); } catch (e) {}
 
             if (stored === 'granted' || stored === 'denied') {
-                // User previously chose: apply their choice globally
                 gtag('consent', 'default', {
                     ad_storage: stored,
                     ad_user_data: stored,
@@ -70,7 +69,6 @@
                     analytics_storage: stored
                 });
             } else {
-                // No stored choice:
                 // EEA / UK / Switzerland -> denied (banner will appear)
                 gtag('consent', 'default', {
                     ad_storage: 'denied',
@@ -83,6 +81,7 @@
                         'SI','ES','SE','IS','LI','NO','GB','CH'
                     ]
                 });
+
                 // Rest of world (KSA, Mali, etc.) -> granted silently
                 gtag('consent', 'default', {
                     ad_storage: 'granted',
@@ -94,13 +93,12 @@
         })();
     </script>
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-P5NHQW4G');</script>
-    <!-- End Google Tag Manager -->
+    <!-- Google Analytics (GA4) direct -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0D9VW4YTKX"></script>
+    <script>
+        gtag('js', new Date());
+        gtag('config', 'G-0D9VW4YTKX');
+    </script>
 
     <style>
         :root {
@@ -543,11 +541,6 @@
 </head>
 <body>
 
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P5NHQW4G"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-
 <!-- Cookie Consent Banner (shown only to EEA/UK/CH visitors who haven't chosen) -->
 <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
     <div class="cookie-banner-content">
@@ -811,7 +804,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         var stored = null;
         try { stored = localStorage.getItem('cookie-consent'); } catch (e) {}
 
-        // User already made a choice -> never show banner again
         if (stored === 'granted' || stored === 'denied') return;
 
         var banner = document.getElementById('cookie-banner');
@@ -831,19 +823,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
 
         var retries = 0;
-        var maxRetries = 20; // 20 * 200ms = 4 seconds
+        var maxRetries = 20;
 
         function checkAndMaybeShow() {
             retries++;
             var state = getConsentState();
 
             if (state === 0 || state === 'denied') {
-                // Region default was denied -> EEA/UK/CH visitor -> show banner
                 banner.classList.add('visible');
                 return;
             }
             if (state === 1 || state === 'granted') {
-                // Region default was granted -> outside EEA/UK/CH -> stay silent
                 return;
             }
             if (retries < maxRetries) {
