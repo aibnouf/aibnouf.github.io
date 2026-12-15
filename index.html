@@ -71,8 +71,7 @@
                 });
             } else {
                 // No stored choice:
-                //   - EEA / UK / Switzerland -> denied (banner will appear)
-                //   - Rest of world (KSA, Mali, etc.) -> granted (silent)
+                // EEA / UK / Switzerland -> denied (banner will appear)
                 gtag('consent', 'default', {
                     ad_storage: 'denied',
                     ad_user_data: 'denied',
@@ -84,6 +83,7 @@
                         'SI','ES','SE','IS','LI','NO','GB','CH'
                     ]
                 });
+                // Rest of world (KSA, Mali, etc.) -> granted silently
                 gtag('consent', 'default', {
                     ad_storage: 'granted',
                     ad_user_data: 'granted',
@@ -99,7 +99,7 @@
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-NTCKL32N');</script>
+    })(window,document,'script','dataLayer','GTM-M8MNMTJL');</script>
     <!-- End Google Tag Manager -->
 
     <style>
@@ -115,7 +115,11 @@
             --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
             --border-radius: 8px;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         body {
             font-family: 'Open Sans', sans-serif;
             color: var(--text-dark);
@@ -134,7 +138,9 @@
             margin: 0 auto;
             padding: 0 20px;
         }
-        section { padding: 80px 0; }
+        section {
+            padding: 80px 0;
+        }
         #home, #about, #misconceptions, #vision, #education, #contact-info {
             scroll-margin-top: 80px;
         }
@@ -206,12 +212,16 @@
             color: var(--primary-blue);
             margin-left: 10px;
         }
-        .logo-text span { color: var(--accent-teal); }
+        .logo-text span {
+            color: var(--accent-teal);
+        }
         nav ul {
             display: flex;
             list-style: none;
         }
-        nav ul li { margin-left: 2rem; }
+        nav ul li {
+            margin-left: 2rem;
+        }
         nav ul li a {
             text-decoration: none;
             color: var(--text-dark);
@@ -219,7 +229,9 @@
             font-size: 1rem;
             transition: color 0.3s;
         }
-        nav ul li a:hover { color: var(--light-blue); }
+        nav ul li a:hover {
+            color: var(--light-blue);
+        }
         .mobile-menu-btn {
             display: none;
             background: none;
@@ -382,7 +394,7 @@
             color: var(--medium-gray);
         }
 
-        /* Cookie Consent Banner (shown only for EEA/UK/CH visitors) */
+        /* Cookie Consent Banner */
         .cookie-banner {
             position: fixed;
             bottom: 0;
@@ -395,7 +407,9 @@
             display: none;
             box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
         }
-        .cookie-banner.visible { display: block; }
+        .cookie-banner.visible {
+            display: block;
+        }
         .cookie-banner-content {
             max-width: 1140px;
             margin: 0 auto;
@@ -431,13 +445,17 @@
             background: var(--accent-teal);
             color: white;
         }
-        .cookie-btn-accept:hover { background: #4ab887; }
+        .cookie-btn-accept:hover {
+            background: #4ab887;
+        }
         .cookie-btn-reject {
             background: transparent;
             color: white;
             border: 1px solid rgba(255, 255, 255, 0.4);
         }
-        .cookie-btn-reject:hover { background: rgba(255, 255, 255, 0.1); }
+        .cookie-btn-reject:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
 
         /* Responsive */
         @media (max-width: 992px) {
@@ -446,7 +464,9 @@
             .section-title h2 { font-size: 2rem; }
         }
         @media (max-width: 768px) {
-            .mobile-menu-btn { display: block; }
+            .mobile-menu-btn {
+                display: block;
+            }
             nav ul {
                 position: fixed;
                 top: 0;
@@ -460,50 +480,75 @@
                 transition: 0.5s ease;
                 z-index: 1000;
             }
-            nav ul.active { right: 0; }
-            nav ul li { margin: 15px 0; }
+            nav ul.active {
+                right: 0;
+            }
+            nav ul li {
+                margin: 15px 0;
+            }
             nav ul li a {
                 font-size: 1.1rem;
                 padding: 10px;
                 display: block;
                 border-bottom: 1px solid var(--medium-gray);
             }
-            .contact-bar .container { flex-direction: column; }
-            .contact-item { margin: 10px 0; }
-            .logo-text { font-size: 1.5rem; }
-            .logo-img { height: 40px; }
+            .contact-bar .container {
+                flex-direction: column;
+            }
+            .contact-item {
+                margin: 10px 0;
+            }
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            .logo-img {
+                height: 40px;
+            }
             .footer-contact {
                 flex-direction: column;
                 align-items: center;
                 gap: 15px;
             }
-            .footer-contact a { width: 80%; justify-content: center; }
+            .footer-contact a {
+                width: 80%;
+                justify-content: center;
+            }
             .cookie-banner-content {
                 flex-direction: column;
                 align-items: stretch;
                 text-align: center;
             }
-            .cookie-banner-buttons { justify-content: center; }
+            .cookie-banner-buttons {
+                justify-content: center;
+            }
         }
         @media (max-width: 576px) {
             .hero { padding: 100px 0 60px; }
             .hero h1 { font-size: 2rem; }
             .content-card { padding: 25px; }
             section { padding: 60px 0; }
-            .logo-text { font-size: 1.2rem; margin-left: 5px; }
-            .logo-img { height: 35px; }
-            .cookie-btn { flex: 1; text-align: center; }
+            .logo-text {
+                font-size: 1.2rem;
+                margin-left: 5px;
+            }
+            .logo-img {
+                height: 35px;
+            }
+            .cookie-btn {
+                flex: 1;
+                text-align: center;
+            }
         }
     </style>
 </head>
 <body>
 
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NTCKL32N"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M8MNMTJL"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<!-- Cookie Consent Banner (only shown for EEA/UK/CH visitors who haven't chosen yet) -->
+<!-- Cookie Consent Banner (shown only to EEA/UK/CH visitors who haven't chosen) -->
 <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
     <div class="cookie-banner-content">
         <p>This website uses Google Analytics to understand how visitors use the site. You can accept or reject analytics cookies. Rejecting will not affect your experience.</p>
@@ -808,7 +853,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 setTimeout(checkAndMaybeShow, 200);
             }
             // After timeout with unknown state -> do not show banner
-            // (GA4 is still blocked by region-scoped consent for EU visitors)
         }
 
         window.addEventListener('load', function() {
