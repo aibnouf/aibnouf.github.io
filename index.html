@@ -99,7 +99,7 @@
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-M8MNMTJL');</script>
+    })(window,document,'script','dataLayer','GTM-P5NHQW4G');</script>
     <!-- End Google Tag Manager -->
 
     <style>
@@ -544,7 +544,7 @@
 <body>
 
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M8MNMTJL"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P5NHQW4G"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
@@ -820,8 +820,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         var acceptBtn = document.getElementById('cookie-accept');
         var rejectBtn = document.getElementById('cookie-reject');
 
-        // Read the consent state Google resolved from the visitor's IP
-        // Returns: 0 = denied, 1 = granted, 2 = not set, null = not ready yet
         function getConsentState() {
             try {
                 if (window.google_tag_data && window.google_tag_data.ics &&
@@ -848,11 +846,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 // Region default was granted -> outside EEA/UK/CH -> stay silent
                 return;
             }
-            // State not resolved yet -> retry
             if (retries < maxRetries) {
                 setTimeout(checkAndMaybeShow, 200);
             }
-            // After timeout with unknown state -> do not show banner
         }
 
         window.addEventListener('load', function() {
