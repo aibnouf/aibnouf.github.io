@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dr. AbdulRhman Ibnouf - Senior Specialist, Anaesthesiology</title>
 
-    <!-- SEO Meta (shortened to 156 characters) -->
+    <!-- SEO Meta -->
     <meta name="description" content="Dr. AbdulRhman Ibnouf, Senior Specialist in Anaesthesiology at Dr. Suliman AlHabib Medical Group, Riyadh. Dedicated to patient safety, pain management, and public education.">
     <meta name="keywords" content="Dr. AbdulRhman Ibnouf, Anaesthesiology, Anaesthesiologist, Anaesthesia, Riyadh, Saudi Arabia, Pain Management, Epidural, Patient Safety">
     <meta name="author" content="Dr. AbdulRhman Ibnouf">
@@ -52,9 +52,55 @@
     }
     </script>
 
-    <!-- GoatCounter privacy-first analytics (no cookies, no consent required) -->
-    <script data-goatcounter="https://ibnouf.goatcounter.com/count"
-            async src="//gc.zgo.at/count.js"></script>
+    <!-- Consent Mode v2: region-scoped defaults (must come BEFORE Google Tag Manager) -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+
+        (function() {
+            var stored = null;
+            try { stored = localStorage.getItem('cookie-consent'); } catch (e) {}
+
+            if (stored === 'granted' || stored === 'denied') {
+                // User previously chose: apply their choice globally
+                gtag('consent', 'default', {
+                    ad_storage: stored,
+                    ad_user_data: stored,
+                    ad_personalization: stored,
+                    analytics_storage: stored
+                });
+            } else {
+                // No stored choice:
+                //   - EEA / UK / Switzerland -> denied (banner will appear)
+                //   - Rest of world (KSA, Mali, etc.) -> granted (silent)
+                gtag('consent', 'default', {
+                    ad_storage: 'denied',
+                    ad_user_data: 'denied',
+                    ad_personalization: 'denied',
+                    analytics_storage: 'denied',
+                    region: [
+                        'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR',
+                        'HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK',
+                        'SI','ES','SE','IS','LI','NO','GB','CH'
+                    ]
+                });
+                gtag('consent', 'default', {
+                    ad_storage: 'granted',
+                    ad_user_data: 'granted',
+                    ad_personalization: 'granted',
+                    analytics_storage: 'granted'
+                });
+            }
+        })();
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-NTCKL32N');</script>
+    <!-- End Google Tag Manager -->
 
     <style>
         :root {
@@ -69,11 +115,7 @@
             --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
             --border-radius: 8px;
         }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Open Sans', sans-serif;
             color: var(--text-dark);
@@ -92,10 +134,8 @@
             margin: 0 auto;
             padding: 0 20px;
         }
-        section {
-            padding: 80px 0;
-        }
-        #about, #misconceptions, #vision, #education, #contact-info {
+        section { padding: 80px 0; }
+        #home, #about, #misconceptions, #vision, #education, #contact-info {
             scroll-margin-top: 80px;
         }
         .section-title {
@@ -166,16 +206,12 @@
             color: var(--primary-blue);
             margin-left: 10px;
         }
-        .logo-text span {
-            color: var(--accent-teal);
-        }
+        .logo-text span { color: var(--accent-teal); }
         nav ul {
             display: flex;
             list-style: none;
         }
-        nav ul li {
-            margin-left: 2rem;
-        }
+        nav ul li { margin-left: 2rem; }
         nav ul li a {
             text-decoration: none;
             color: var(--text-dark);
@@ -183,9 +219,7 @@
             font-size: 1rem;
             transition: color 0.3s;
         }
-        nav ul li a:hover {
-            color: var(--light-blue);
-        }
+        nav ul li a:hover { color: var(--light-blue); }
         .mobile-menu-btn {
             display: none;
             background: none;
@@ -348,6 +382,63 @@
             color: var(--medium-gray);
         }
 
+        /* Cookie Consent Banner (shown only for EEA/UK/CH visitors) */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 20px;
+            z-index: 2000;
+            display: none;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .cookie-banner.visible { display: block; }
+        .cookie-banner-content {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .cookie-banner-content p {
+            margin: 0;
+            flex: 1;
+            min-width: 250px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .cookie-banner-buttons {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .cookie-btn {
+            padding: 10px 24px;
+            border-radius: var(--border-radius);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            font-family: 'Open Sans', sans-serif;
+        }
+        .cookie-btn-accept {
+            background: var(--accent-teal);
+            color: white;
+        }
+        .cookie-btn-accept:hover { background: #4ab887; }
+        .cookie-btn-reject {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .cookie-btn-reject:hover { background: rgba(255, 255, 255, 0.1); }
+
         /* Responsive */
         @media (max-width: 992px) {
             .hero h1 { font-size: 2.4rem; }
@@ -355,9 +446,7 @@
             .section-title h2 { font-size: 2rem; }
         }
         @media (max-width: 768px) {
-            .mobile-menu-btn {
-                display: block;
-            }
+            .mobile-menu-btn { display: block; }
             nav ul {
                 position: fixed;
                 top: 0;
@@ -371,56 +460,59 @@
                 transition: 0.5s ease;
                 z-index: 1000;
             }
-            nav ul.active {
-                right: 0;
-            }
-            nav ul li {
-                margin: 15px 0;
-            }
+            nav ul.active { right: 0; }
+            nav ul li { margin: 15px 0; }
             nav ul li a {
                 font-size: 1.1rem;
                 padding: 10px;
                 display: block;
                 border-bottom: 1px solid var(--medium-gray);
             }
-            .contact-bar .container {
-                flex-direction: column;
-            }
-            .contact-item {
-                margin: 10px 0;
-            }
-            .logo-text {
-                font-size: 1.5rem;
-            }
-            .logo-img {
-                height: 40px;
-            }
+            .contact-bar .container { flex-direction: column; }
+            .contact-item { margin: 10px 0; }
+            .logo-text { font-size: 1.5rem; }
+            .logo-img { height: 40px; }
             .footer-contact {
                 flex-direction: column;
                 align-items: center;
                 gap: 15px;
             }
-            .footer-contact a {
-                width: 80%;
-                justify-content: center;
+            .footer-contact a { width: 80%; justify-content: center; }
+            .cookie-banner-content {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
             }
+            .cookie-banner-buttons { justify-content: center; }
         }
         @media (max-width: 576px) {
             .hero { padding: 100px 0 60px; }
             .hero h1 { font-size: 2rem; }
             .content-card { padding: 25px; }
             section { padding: 60px 0; }
-            .logo-text {
-                font-size: 1.2rem;
-                margin-left: 5px;
-            }
-            .logo-img {
-                height: 35px;
-            }
+            .logo-text { font-size: 1.2rem; margin-left: 5px; }
+            .logo-img { height: 35px; }
+            .cookie-btn { flex: 1; text-align: center; }
         }
     </style>
 </head>
 <body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NTCKL32N"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Cookie Consent Banner (only shown for EEA/UK/CH visitors who haven't chosen yet) -->
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+    <div class="cookie-banner-content">
+        <p>This website uses Google Analytics to understand how visitors use the site. You can accept or reject analytics cookies. Rejecting will not affect your experience.</p>
+        <div class="cookie-banner-buttons">
+            <button id="cookie-accept" class="cookie-btn cookie-btn-accept" type="button">Accept</button>
+            <button id="cookie-reject" class="cookie-btn cookie-btn-reject" type="button">Reject</button>
+        </div>
+    </div>
+</div>
 
 <!-- Header -->
 <header>
@@ -439,7 +531,7 @@
                 <li><a href="#misconceptions">Insights</a></li>
                 <li><a href="#vision">Vision</a></li>
                 <li><a href="#contact-info">Contact</a></li>
-                <li><a href="https://epidural.ibnouf.me" target="_blank" class="nav-link-accent"><i class="fas fa-flask"></i> Active Projects</a></li>
+                <li><a href="https://epidural.ibnouf.me" target="_blank" rel="noopener" class="nav-link-accent"><i class="fas fa-flask"></i> Active Projects</a></li>
             </ul>
         </nav>
     </div>
@@ -468,7 +560,7 @@
         </div>
         <div class="contact-item">
             <i class="fab fa-linkedin"></i>
-            <a href="https://www.linkedin.com/in/abdulrhman-ibnouf" target="_blank">LinkedIn Profile</a>
+            <a href="https://www.linkedin.com/in/abdulrhman-ibnouf" target="_blank" rel="noopener">LinkedIn Profile</a>
         </div>
     </div>
 </div>
@@ -511,9 +603,9 @@
         <div class="content-card">
             <h3><i class="fas fa-graduation-cap"></i> Academic Background</h3>
             <p><strong>Medical Degree:</strong> Bachelor of Medicine and Surgery (MBBS) – Omdurman Islamic University, Omdurman, Sudan (2005-2011)</p>
-<p><strong>Internship Training:</strong> Ministry of Health – Permanent Registration - Sudanese Medical Council (2011–2012)</p>
+            <p><strong>Internship Training:</strong> Ministry of Health – Permanent Registration - Sudanese Medical Council (2011–2012)</p>
             <p><strong>Residency Training:</strong> Anaesthesiology Residency Program – Jordan Hospital and Medical Centre (October 2017 – October 2021)</p>
-            <p><strong>Board Certification:</strong> Jordanian Board in Anaesthesiology and Intensive Care ( March 2022)</p>
+            <p><strong>Board Certification:</strong> Jordanian Board in Anaesthesiology and Intensive Care (March 2022)</p>
             <p><strong>Advanced Training:</strong> Regional Anaesthesia Workshop (2018), Difficult Airway Management Course (2022), Basic and Advanced Cardiac Life Support (BLS/ACLS) Provider.</p>
             <p>Continuously updating clinical skills through international conferences and peer-reviewed literature.</p>
         </div>
@@ -547,7 +639,7 @@
     </div>
 </section>
 
-<!-- Vision & Values (expanded descriptions) -->
+<!-- Vision & Values -->
 <section id="vision">
     <div class="container">
         <div class="section-title">
@@ -601,8 +693,8 @@
 
         <div class="footer-contact">
             <a href="mailto:info@ibnouf.me"><i class="fas fa-envelope"></i> info@ibnouf.me</a>
-            <a href="https://www.linkedin.com/in/abdulrhman-ibnouf" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn Profile</a>
-            <a href="https://epidural.ibnouf.me" target="_blank" style="background-color: var(--accent-teal);"><i class="fas fa-flask"></i> Active Projects</a>
+            <a href="https://www.linkedin.com/in/abdulrhman-ibnouf" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn Profile</a>
+            <a href="https://epidural.ibnouf.me" target="_blank" rel="noopener" style="background-color: var(--accent-teal);"><i class="fas fa-flask"></i> Active Projects</a>
         </div>
 
         <div style="margin: 25px 0;">
@@ -667,6 +759,79 @@
                 }
             });
         });
+    })();
+
+    // Cookie consent banner: region-aware (shown ONLY to EEA/UK/CH visitors who haven't chosen)
+    (function() {
+        var stored = null;
+        try { stored = localStorage.getItem('cookie-consent'); } catch (e) {}
+
+        // User already made a choice -> never show banner again
+        if (stored === 'granted' || stored === 'denied') return;
+
+        var banner = document.getElementById('cookie-banner');
+        if (!banner) return;
+
+        var acceptBtn = document.getElementById('cookie-accept');
+        var rejectBtn = document.getElementById('cookie-reject');
+
+        // Read the consent state Google resolved from the visitor's IP
+        // Returns: 0 = denied, 1 = granted, 2 = not set, null = not ready yet
+        function getConsentState() {
+            try {
+                if (window.google_tag_data && window.google_tag_data.ics &&
+                    typeof window.google_tag_data.ics.getConsentState === 'function') {
+                    return window.google_tag_data.ics.getConsentState('analytics_storage');
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        var retries = 0;
+        var maxRetries = 20; // 20 * 200ms = 4 seconds
+
+        function checkAndMaybeShow() {
+            retries++;
+            var state = getConsentState();
+
+            if (state === 0 || state === 'denied') {
+                // Region default was denied -> EEA/UK/CH visitor -> show banner
+                banner.classList.add('visible');
+                return;
+            }
+            if (state === 1 || state === 'granted') {
+                // Region default was granted -> outside EEA/UK/CH -> stay silent
+                return;
+            }
+            // State not resolved yet -> retry
+            if (retries < maxRetries) {
+                setTimeout(checkAndMaybeShow, 200);
+            }
+            // After timeout with unknown state -> do not show banner
+            // (GA4 is still blocked by region-scoped consent for EU visitors)
+        }
+
+        window.addEventListener('load', function() {
+            setTimeout(checkAndMaybeShow, 300);
+        });
+
+        function updateConsent(granted) {
+            var value = granted ? 'granted' : 'denied';
+            try { localStorage.setItem('cookie-consent', value); } catch (e) {}
+
+            if (typeof gtag === 'function') {
+                gtag('consent', 'update', {
+                    ad_storage: value,
+                    ad_user_data: value,
+                    ad_personalization: value,
+                    analytics_storage: value
+                });
+            }
+            banner.classList.remove('visible');
+        }
+
+        acceptBtn.addEventListener('click', function() { updateConsent(true); });
+        rejectBtn.addEventListener('click', function() { updateConsent(false); });
     })();
 </script>
 
